@@ -7,22 +7,33 @@ const HomePage = async () => {
         <h1 className="text-white text-xl mb-4 text-center">
           Welcome to Auth.js + Prisma Villa
         </h1>
-        <Link href="/">
-          <button type="button">Home</button>
-        </Link>
-        <Link href="/about">
-          <button type="button">About</button>
-        </Link>
-        <Link href="/dashboard">
-          <button type="button">Proceed to dashboard</button>
-        </Link>
+        <div>
+          <Link href="/">
+            <button type="button">Home</button>
+          </Link>
+        </div>
+        <div>
+          <Link href="/about">
+            <button type="button">About</button>
+          </Link>
+        </div>
+        <div>
+          <Link href="/dashboard">
+            <button type="button">Proceed to dashboard</button>
+          </Link>
+        </div>
+
         <p>or</p>
-        <Link href="/login">
-          <button type="button">Signin to proceed to dashboard</button>
-        </Link>
-        <Link href="/signup">
-          <button type="button">Signup to proceed dashboard</button>
-        </Link>
+        <div>
+          <Link href="/login">
+            <button type="button">Signin to proceed to dashboard</button>
+          </Link>
+        </div>
+        <div>
+          <Link href="/signup">
+            <button type="button">Signup to proceed dashboard</button>
+          </Link>
+        </div>
       </div>
     </div>
   );

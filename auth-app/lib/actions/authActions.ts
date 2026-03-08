@@ -6,7 +6,11 @@ import { Prisma } from "@/generated/prisma/client";
 import { signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
 
-import { SignupFormSchema, FormState } from "@/lib/definitions";
+import {
+  SignupFormSchema,
+  FormState,
+  SigninFormSchema,
+} from "@/lib/definitions";
 import { createNewUser } from "@/lib/queryDB";
 import bcrypt from "bcrypt";
 
@@ -40,23 +44,12 @@ export async function signup(prevState: FormState, formData: FormData) {
     return { message: "Something went wrong." };
   }
   const r = "o";
-  try {
-    await signIn("credentials", {
-      email: data.email,
-      password: data.password,
-      redirectTo: "/dashboard",
-    });
-  } catch (error) {
-    if (error instanceof AuthError) {
-      switch (error.type) {
-        case "CredentialsSignin":
-          return { message: "Invalid credentials." };
-        default:
-          return { message: "Something went wrong." };
-      }
-    }
-    throw error;
-  }
+
+  await signIn("credentials", {
+    email: data.email,
+    password: data.password,
+    redirectTo: "/dashboard",
+  });
 }
 export async function authenticateUserWithCredencials(
   prevState: { message: string } | undefined,
@@ -64,7 +57,7 @@ export async function authenticateUserWithCredencials(
 ) {
   // Valide signin fields fromData
 
-  const validatedFields = SignupFormSchema.safeParse({
+  const validatedFields = SigninFormSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
   });
@@ -74,40 +67,14 @@ export async function authenticateUserWithCredencials(
       //errors: z.treeifyError(validatedFields.error),
     };
   }
-  try {
-    await signIn("credentials", formData);
-  } catch (error) {
-    if (error instanceof AuthError) {
-      switch (error.type) {
-        case "CredentialsSignin":
-          return { message: "Invalid credentials." };
-        default:
-          return { message: "Something went wrong." };
-      }
-    }
-    return { message: "Invalid credentials." };
-  }
+
+  await signIn("credentials", formData);
 }
 
 export const authenticateUserWithGitHub = async (
   prevState: string | undefined,
   formData: FormData,
 ) => {
-  try {
-    await signIn("github", { redirectTo: "/dashboard" });
-  } catch (error) {
-    // Signin can fail for a number of reasons, such as the user
-    // not existing, or the user not having the correct role.
-    // In some cases, you may want to redirect to a custom error
-    if (error instanceof AuthError) {
-      return "Something went wrong.";
-      //return redirect(`${SIGNIN_ERROR_URL}?error=${error.type}`);
-    }
-
-    // Otherwise if a redirects happens Next.js can handle it
-    // so you can just re-thrown the error and let Next.js handle it.
-    // Docs:
-    // https://nextjs.org/docs/app/api-reference/functions/redirect#server-component
-    throw error;
-  }
+  await signIn("github", { redirectTo: "/dashboard" });
+  return "ok";
 };

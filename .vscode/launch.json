@@ -1,0 +1,50 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Next.js: Dev Server",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}/auth-app",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "outFiles": [
+        "${workspaceFolder}/.next/**/*.js",
+        "${workspaceFolder}/**/*.js"
+      ],
+      "sourceMaps": true,
+      "serverReadyAction": {
+        "pattern": "Ready in ",
+        "action": "openExternally",
+        "uriFormat": "http://localhost:3000"
+      }
+    },
+
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Next.js: Frontend",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/auth-app",
+      "sourceMaps": true
+    },
+    {
+      "name": "Full Stack (singleConfig)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/auth-app",
+      "sourceMaps": true,
+      "serverReadyAction": {
+        "action": "debugWithChrome",
+        "pattern": "Ready in",
+        "uriFormat": "http://localhost:3000"
+      }
+    }
+  ]
+}

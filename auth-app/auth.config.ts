@@ -3,7 +3,7 @@ import { ZodError } from "zod";
 import type { Provider } from "next-auth/providers";
 import GitHub from "next-auth/providers/github";
 import Credentials from "next-auth/providers/credentials";
-import { fetchUserWithUniqueEmail } from "@/lib/queryDB";
+import { fetchUserWithUniqueEmail, createSession } from "@/lib/queryDB";
 import { SignupFormSchema } from "./lib/definitions";
 import bcrypt from "bcrypt";
 
@@ -53,12 +53,12 @@ const providers: Provider[] = [
   GitHub,
 ];
 export const authConfig = {
-  /*pages: {
+  pages: {
     signIn: "/login",
   },
   session: {
     strategy: "jwt",
-  },*/
+  },
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
@@ -70,15 +70,6 @@ export const authConfig = {
         return Response.redirect(new URL("/dashboard", nextUrl));
       }
       return true;
-    },
-
-    async session({ session, token, user }) {
-      // Send properties to the client, like an access_token and user id from a provider.
-      //session.accessToken = token.accessToken
-      //session.user.id = token.id
-      session.user.id = user?.id;
-
-      return session;
     },
   },
   providers,
