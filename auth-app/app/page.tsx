@@ -5,7 +5,7 @@ const HomePage = async () => {
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="bg-neutral-800 rounded-lg p-6 max-w-xl w-full">
         <h1 className="text-white text-xl mb-4 text-center">
-          Welcome to Auth.js + Prisma Villa
+          Welcome to Auth.js + Prisma App
         </h1>
         <div>
           <Link href="/">
