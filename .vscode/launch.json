@@ -10,7 +10,7 @@
       "name": "Next.js: Dev Server",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
-      "cwd": "${workspaceFolder}/auth-app",
+      "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",
       "skipFiles": ["<node_internals>/**"],
       "outFiles": [
@@ -30,7 +30,7 @@
       "request": "launch",
       "name": "Next.js: Frontend",
       "url": "http://localhost:3000",
-      "webRoot": "${workspaceFolder}/auth-app",
+      "webRoot": "${workspaceFolder}",
       "sourceMaps": true
     },
     {
@@ -38,7 +38,7 @@
       "type": "node-terminal",
       "request": "launch",
       "command": "npm run dev",
-      "cwd": "${workspaceFolder}/auth-app",
+      "cwd": "${workspaceFolder}",
       "sourceMaps": true,
       "serverReadyAction": {
         "action": "debugWithChrome",
